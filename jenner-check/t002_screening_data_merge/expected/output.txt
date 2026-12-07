@@ -1,0 +1,1064 @@
+                                                   The Jenner System                08:06 Monday, December 7, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.SD2_2             Observations          6
+                          Member Type          DATA                   Variables             21
+                          Engine               PARQUET                Indexes               0
+                          Created              12/07/2026 08:06:55    Deleted Observations  0
+                          Last Modified        12/07/2026 08:06:55    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                           Engine/Host Dependent Information
+
+Filename           /tmp/work/r_7e90d1d8660d426ebff25ecd2d9268bb/work/7e6c3501-06b6-4a8a-9d0b-649d4e1f7507/sd2_2.parquet
+Release Created    1.5.135
+Host Created       LINUX
+Inode Number       14867342
+Access Permission  rw-r--r--
+File Size (bytes)  12859
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                  #    Variable                            Type    Len
+
+                                  5    ID                                  Num       8
+                                  1    ScreeningID                         Char     10
+                                 21    screeningtdatacollectionform_com    Num       8
+                                  6    sf_a1                               Num       8
+                                  2    sf_a2                               Char     20
+                                  3    sf_a3                               Char      5
+                                  4    sf_a4                               Char     20
+                                  7    sf_a6                               Num       8
+                                  8    sf_b1                               Num       8
+                                  9    sf_c2                               Num       8
+                                 10    sf_c3                               Num       8
+                                 11    sf_c4                               Num       8
+                                 13    sf_c5                               Num       8
+                                 14    sf_c6                               Num       8
+                                 15    sf_c7                               Num       8
+                                 16    sf_c8                               Num       8
+                                 17    sf_c9                               Num       8
+                                 18    sf_c10                              Num       8
+                                 19    sf_c11                              Num       8
+                                 12    sf_c4a                              Num       8
+                                 20    sf_d12                              Num       8
+
+                                                   The Jenner System                08:06 Monday, December 7, 2026     2
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.SD1_2             Observations          12
+                          Member Type          DATA                   Variables             27
+                          Engine               PARQUET                Indexes               0
+                          Created              12/07/2026 08:06:55    Deleted Observations  0
+                          Last Modified        12/07/2026 08:06:55    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                           Engine/Host Dependent Information
+
+Filename           /tmp/work/r_7e90d1d8660d426ebff25ecd2d9268bb/work/7e6c3501-06b6-4a8a-9d0b-649d4e1f7507/sd1_2.parquet
+Release Created    1.5.135
+Host Created       LINUX
+Inode Number       14867340
+Access Permission  rw-r--r--
+File Size (bytes)  16632
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                  #    Variable                            Type    Len
+
+                                 26    ID                                  Num       8
+                                  9    record_id                           Num       8
+                                  1    ScreeningID                         Char     10
+                                 27    screeningtdatacollectionform_com    Num       8
+                                 10    sf_a1                               Num       8
+                                  2    sf_a2                               Char     20
+                                  3    sf_a3                               Char      5
+                                  4    sf_a4                               Char     20
+                                 12    sf_a6                               Num       8
+                                 11    sf_a5_1                             Num       8
+                                 13    sf_b1                               Num       8
+                                 14    sf_c2                               Num       8
+                                 15    sf_c3                               Num       8
+                                 16    sf_c4                               Num       8
+                                 18    sf_c5                               Num       8
+                                 19    sf_c6                               Num       8
+                                 20    sf_c7                               Num       8
+                                 21    sf_c8                               Num       8
+                                 22    sf_c9                               Num       8
+                                 23    sf_c10                              Num       8
+                                 24    sf_c11                              Num       8
+                                  5    sf_c3_4                             Char     10
+                                 17    sf_c4a                              Num       8
+                                  6    sf_c5_2                             Char     10
+                                  7    sf_c6_2                             Char     10
+                                 25    sf_d12                              Num       8
+                                  8    sf_e14                              Char      5
+
+                                                   The Jenner System                08:06 Monday, December 7, 2026     3
+
+                                                 The CONTENTS Procedure
+
+                         Data Set Name        WORK.SD12              Observations          18
+                         Member Type          DATA                   Variables             27
+                         Engine               PARQUET                Indexes               0
+                         Created              12/07/2026 08:06:55    Deleted Observations  0
+                         Last Modified        12/07/2026 08:06:55    Compressed            NO
+                         Protection                                  Sorted                YES
+                         Data Set Type
+                         Label
+                         Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+ Filename           /tmp/work/r_7e90d1d8660d426ebff25ecd2d9268bb/work/7e6c3501-06b6-4a8a-9d0b-649d4e1f7507/sd12.parquet
+ Release Created    1.5.135
+ Host Created       LINUX
+ Inode Number       14867343
+ Access Permission  rw-r--r--
+ File Size (bytes)  16922
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                  #    Variable                            Type    Len
+
+                                  5    ID                                  Num       8
+                                 26    record_id                           Num       8
+                                  1    ScreeningID                         Char     10
+                                 21    screeningtdatacollectionform_com    Num       8
+                                  6    sf_a1                               Num       8
+                                  2    sf_a2                               Char     20
+                                  3    sf_a3                               Char      5
+                                  4    sf_a4                               Char     20
+                                  7    sf_a6                               Num       8
+                                 27    sf_a5_1                             Num       8
+                                  8    sf_b1                               Num       8
+                                  9    sf_c2                               Num       8
+                                 10    sf_c3                               Num       8
+                                 11    sf_c4                               Num       8
+                                 13    sf_c5                               Num       8
+                                 14    sf_c6                               Num       8
+                                 15    sf_c7                               Num       8
+                                 16    sf_c8                               Num       8
+                                 17    sf_c9                               Num       8
+                                 18    sf_c10                              Num       8
+                                 19    sf_c11                              Num       8
+                                 22    sf_c3_4                             Char     10
+                                 12    sf_c4a                              Num       8
+                                 23    sf_c5_2                             Char     10
+                                 24    sf_c6_2                             Char     10
+                                 20    sf_d12                              Num       8
+                                 25    sf_e14                              Char      5
+
+
+                                                    Sort Information
+
+                                             Sortedby                ID
+                                             Validated               YES
+                                             Character Set           ASCII
+
+                                                   The Jenner System                08:06 Monday, December 7, 2026     4
+
+                                                 The CONTENTS Procedure
+
+                         Data Set Name        WORK.SD12B             Observations          21
+                         Member Type          DATA                   Variables             29
+                         Engine               PARQUET                Indexes               0
+                         Created              12/07/2026 08:06:55    Deleted Observations  0
+                         Last Modified        12/07/2026 08:06:55    Compressed            NO
+                         Protection                                  Sorted                YES
+                         Data Set Type
+                         Label
+                         Encoding             utf-8  Unicode (UTF-8)
+
+
+                                           Engine/Host Dependent Information
+
+Filename           /tmp/work/r_7e90d1d8660d426ebff25ecd2d9268bb/work/7e6c3501-06b6-4a8a-9d0b-649d4e1f7507/sd12b.parquet
+Release Created    1.5.135
+Host Created       LINUX
+Inode Number       14867336
+Access Permission  rw-r--r--
+File Size (bytes)  18208
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                  #    Variable                            Type    Len
+
+                                 29    base_age                            Num       8
+                                 28    clinic                              Char      5
+                                  5    ID                                  Num       8
+                                 26    record_id                           Num       8
+                                  1    ScreeningID                         Char     10
+                                 21    screeningtdatacollectionform_com    Num       8
+                                  6    sf_a1                               Num       8
+                                  2    sf_a2                               Char     20
+                                  3    sf_a3                               Char      5
+                                  4    sf_a4                               Char     20
+                                  7    sf_a6                               Num       8
+                                 27    sf_a5_1                             Num       8
+                                  8    sf_b1                               Num       8
+                                  9    sf_c2                               Num       8
+                                 10    sf_c3                               Num       8
+                                 11    sf_c4                               Num       8
+                                 13    sf_c5                               Num       8
+                                 14    sf_c6                               Num       8
+                                 15    sf_c7                               Num       8
+                                 16    sf_c8                               Num       8
+                                 17    sf_c9                               Num       8
+                                 18    sf_c10                              Num       8
+                                 19    sf_c11                              Num       8
+                                 22    sf_c3_4                             Char     10
+                                 12    sf_c4a                              Num       8
+                                 23    sf_c5_2                             Char     10
+                                 24    sf_c6_2                             Char     10
+                                 20    sf_d12                              Num       8
+                                 25    sf_e14                              Char      5
+
+
+                                                    Sort Information
+
+                                             Sortedby                sf_a2
+                                             Validated               YES
+                                             Character Set           ASCII
+
+                                                   The Jenner System                08:06 Monday, December 7, 2026     5
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.SD12BI            Observations          21
+                          Member Type          DATA                   Variables             32
+                          Engine               PARQUET                Indexes               0
+                          Created              12/07/2026 08:06:55    Deleted Observations  0
+                          Last Modified        12/07/2026 08:06:55    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+Filename           /tmp/work/r_7e90d1d8660d426ebff25ecd2d9268bb/work/7e6c3501-06b6-4a8a-9d0b-649d4e1f7507/sd12bi.parquet
+Release Created    1.5.135
+Host Created       LINUX
+Inode Number       14867352
+Access Permission  rw-r--r--
+File Size (bytes)  20076
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                  #    Variable                            Type    Len
+
+                                 29    base_age                            Num       8
+                                 28    clinic                              Char      5
+                                  5    ID                                  Num       8
+                                 26    record_id                           Num       8
+                                  1    ScreeningID                         Char     10
+                                 21    screeningtdatacollectionform_com    Num       8
+                                  6    sf_a1                               Num       8
+                                  2    sf_a2                               Char     20
+                                  3    sf_a3                               Char      5
+                                  4    sf_a4                               Char     20
+                                  7    sf_a6                               Num       8
+                                 27    sf_a5_1                             Num       8
+                                  8    sf_b1                               Num       8
+                                  9    sf_c2                               Num       8
+                                 10    sf_c3                               Num       8
+                                 11    sf_c4                               Num       8
+                                 13    sf_c5                               Num       8
+                                 14    sf_c6                               Num       8
+                                 15    sf_c7                               Num       8
+                                 16    sf_c8                               Num       8
+                                 17    sf_c9                               Num       8
+                                 18    sf_c10                              Num       8
+                                 19    sf_c11                              Num       8
+                                 22    sf_c3_4                             Char     10
+                                 12    sf_c4a                              Num       8
+                                 23    sf_c5_2                             Char     10
+                                 24    sf_c6_2                             Char     10
+                                 20    sf_d12                              Num       8
+                                 25    sf_e14                              Char      5
+                                 30    sf_interviewer_age                  Num       8
+                                 31    sf_interviewer_gender               Num       8
+                                 32    sf_interviewer_race                 Num       8
+
+                                                   The Jenner System                08:06 Monday, December 7, 2026     6
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.SD12BI_2          Observations          21
+                          Member Type          DATA                   Variables             32
+                          Engine               PARQUET                Indexes               0
+                          Created              12/07/2026 08:06:55    Deleted Observations  0
+                          Last Modified        12/07/2026 08:06:55    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                             Engine/Host Dependent Information
+
+Filename           /tmp/work/r_7e90d1d8660d426ebff25ecd2d9268bb/work/7e6c3501-06b6-4a8a-9d0b-649d4e1f7507/sd12bi_2.parquet
+Release Created    1.5.135
+Host Created       LINUX
+Inode Number       14867354
+Access Permission  rw-r--r--
+File Size (bytes)  23411
+
+
+                                      Alphabetic List of Variables and Attributes
+
+       #    Variable                            Type    Len    Format      Label
+
+      29    base_age                            Num       8
+      28    clinic                              Char      5
+       5    ID                                  Num       8                Participant ID or Baseline ID
+      26    record_id                           Num       8
+       1    ScreeningID                         Char     10                Screening form ID
+      21    screeningtdatacollectionform_com    Num       8
+       6    sf_a1                               Num       8                Screening form Interview Date
+       2    sf_a2                               Char     20                Interviewer
+       3    sf_a3                               Char      5                Clinic
+       4    sf_a4                               Char     20                Data enterer
+       7    sf_a6                               Num       8    LANG.       Language of interview
+      27    sf_a5_1                             Num       8                Study Baseline ID (repeat)
+       8    sf_b1                               Num       8    YN.         Willing to be screened?
+       9    sf_c2                               Num       8    GEN.        Sex of participant
+      10    sf_c3                               Num       8    RACE.       Race(observed)
+      11    sf_c4                               Num       8                Age at last birthday
+      13    sf_c5                               Num       8    JOB.        Job
+      14    sf_c6                               Num       8    COUNTRY.    Country of Residence
+      15    sf_c7                               Num       8    YNNMORE.    Comfortable with English or Kiswahili?
+      16    sf_c8                               Num       8    YNNMORE.    Ever tested for HIV?
+      17    sf_c9                               Num       8    RESULTS.    Past HIV Test Result (if tested)
+      18    sf_c10                              Num       8    YNNMORE.    Pay through M-pesa?
+      19    sf_c11                              Num       8    YNNMORE.    Able to sign name?
+      22    sf_c3_4                             Char     10                Race IF OTHER SPECIFY
+      12    sf_c4a                              Num       8    YN.         Age 18+?
+      23    sf_c5_2                             Char     10                Job If OTHER SPECIFY
+      24    sf_c6_2                             Char     10                Country of residence If OTHER SPECIFY
+      20    sf_d12                              Num       8    YNNMORE.    Interested in participating?
+      25    sf_e14                              Char      5                Initials
+      30    sf_interviewer_age                  Num       8                Age of Screening Data Interviewer
+      31    sf_interviewer_gender               Num       8    GEN.        Gender of Screening Data Interviewer
+      32    sf_interviewer_race                 Num       8    INTRACE.    Race of Screening Data Interviewer
+
+                                                   The Jenner System                08:06 Monday, December 7, 2026     7
+
+                                                   The FREQ Procedure
+
+                                                   Screening form ID
+
+                                                                    Cumulative    Cumulative
+                            ScreeningID    Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                                                  3       14.29             3        14.29
+                            S100                  1        4.76             4        19.05
+                            S101                  1        4.76             5        23.81
+                            S102                  1        4.76             6        28.57
+                            S103                  1        4.76             7        33.33
+                            S104                  1        4.76             8        38.10
+                            S107                  1        4.76             9        42.86
+                            S108                  1        4.76            10        47.62
+                            S109                  1        4.76            11        52.38
+                            S110                  3       14.29            14        66.67
+                            S111                  1        4.76            15        71.43
+                            S200                  1        4.76            16        76.19
+                            S201                  1        4.76            17        80.95
+                            S202                  1        4.76            18        85.71
+                            S203                  1        4.76            19        90.48
+                            S204                  1        4.76            20        95.24
+                            S205                  1        4.76            21       100.00
+
+                                                      Interviewer
+
+                                                                 Cumulative    Cumulative
+                               sf_a2    Frequency     Percent     Frequency      Percent
+                               ----------------------------------------------------------
+                                               6       28.57             6        28.57
+                               Amina           6       28.57            12        57.14
+                               Brian           2        9.52            14        66.67
+                               Carol           4       19.05            18        85.71
+                               David           3       14.29            21       100.00
+
+                                                         Clinic
+
+                                                                 Cumulative    Cumulative
+                               sf_a3    Frequency     Percent     Frequency      Percent
+                               ----------------------------------------------------------
+                                               6       28.57             6        28.57
+                               C1              9       42.86            15        71.43
+                               C2              6       28.57            21       100.00
+
+                                                      Data enterer
+
+                                                                 Cumulative    Cumulative
+                               sf_a4    Frequency     Percent     Frequency      Percent
+                               ----------------------------------------------------------
+                                               6       28.57             6        28.57
+                               ent            15       71.43            21       100.00
+
+                                             Participant ID or Baseline ID
+
+                                                                Cumulative    Cumulative
+                               ID      Frequency     Percent     Frequency      Percent
+                               ---------------------------------------------------------
+                                  .           3       14.29             3        14.29
+                               1201           1        4.76             4        19.05
+                               1202           1        4.76             5        23.81
+                               1203           1        4.76             6        28.57
+                               1204           1        4.76             7        33.33
+                               1205           1        4.76             8        38.10
+                               1206           1        4.76             9        42.86
+                               1207           1        4.76            10        47.62
+                               1208           1        4.76            11        52.38
+                               1301           1        4.76            12        57.14
+                               1302           1        4.76            13        61.90
+                               4005           1        4.76            14        66.67
+                               4010           1        4.76            15        71.43
+                               4011           1        4.76            16        76.19
+                               4012           1        4.76            17        80.95
+                               4019           2        9.52            19        90.48
+                               4020           1        4.76            20        95.24
+                               4021           1        4.76            21       100.00
+
+                                             Screening form Interview Date
+
+                                                                 Cumulative    Cumulative
+                               sf_a1    Frequency     Percent     Frequency      Percent
+                               ----------------------------------------------------------
+                                   .           6       28.57             6        28.57
+                               20000           1        4.76             7        33.33
+                               20001           1        4.76             8        38.10
+                               20002           1        4.76             9        42.86
+                               20003           1        4.76            10        47.62
+                               20004           1        4.76            11        52.38
+                               20005           1        4.76            12        57.14
+                               20006           1        4.76            13        61.90
+                               20007           1        4.76            14        66.67
+                               20011           1        4.76            15        71.43
+                               20100           1        4.76            16        76.19
+                               20101           1        4.76            17        80.95
+                               20102           1        4.76            18        85.71
+                               20103           1        4.76            19        90.48
+                               20104           1        4.76            20        95.24
+                               20105           1        4.76            21       100.00
+
+                                                 Language of interview
+
+                                                                       Cumulative    Cumulative
+                        sf_a6                 Frequency     Percent     Frequency      Percent
+                        -----------------------------------------------------------------------
+                        .                            6       28.57             6        28.57
+                        1=English mostly             5       23.81            11        52.38
+                        2=Kiswahili mostly           7       33.33            18        85.71
+                        3=Both equally               3       14.29            21       100.00
+
+                                                Willing to be screened?
+
+                                                                 Cumulative    Cumulative
+                               sf_b1    Frequency     Percent     Frequency      Percent
+                               ----------------------------------------------------------
+                               .               6       28.57             6        28.57
+                               1=Yes          15       71.43            21       100.00
+
+                                                  Sex of participant
+
+                                                                  Cumulative    Cumulative
+                             sf_c2       Frequency     Percent     Frequency      Percent
+                             -------------------------------------------------------------
+                             .                  6       28.57             6        28.57
+                             1=Male             5       23.81            11        52.38
+                             2=Female          10       47.62            21       100.00
+
+                                                    Race(observed)
+
+                                                                      Cumulative    Cumulative
+                         sf_c3               Frequency     Percent     Frequency      Percent
+                         ---------------------------------------------------------------------
+                         .                          6       28.57             6        28.57
+                         1=African                  6       28.57            12        57.14
+                         2=Indian                   7       33.33            19        90.48
+                         3=White/European           2        9.52            21       100.00
+
+                                                  Age at last birthday
+
+                                                                 Cumulative    Cumulative
+                               sf_c4    Frequency     Percent     Frequency      Percent
+                               ----------------------------------------------------------
+                                   .           6       28.57             6        28.57
+                                  25           3       14.29             9        42.86
+                                  31           1        4.76            10        47.62
+                                  34           2        9.52            12        57.14
+                                  36           1        4.76            13        61.90
+                                  37           1        4.76            14        66.67
+                                  42           1        4.76            15        71.43
+                                  49           1        4.76            16        76.19
+                                  50           1        4.76            17        80.95
+                                  55           1        4.76            18        85.71
+                                  57           1        4.76            19        90.48
+                                  60           2        9.52            21       100.00
+
+                                                       Age 18+?
+
+                                                                 Cumulative    Cumulative
+                              sf_c4a    Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+                              .                6       28.57             6        28.57
+                              1=Yes           15       71.43            21       100.00
+
+                                                          Job
+
+                                                                       Cumulative    Cumulative
+                        sf_c5                 Frequency     Percent     Frequency      Percent
+                        -----------------------------------------------------------------------
+                        .                            6       28.57             6        28.57
+                        1=Truck Driver              11       52.38            17        80.95
+                        2=Other Profession           4       19.05            21       100.00
+
+                                                  Country of Residence
+
+                                                                  Cumulative    Cumulative
+                              sf_c6      Frequency     Percent     Frequency      Percent
+                              ------------------------------------------------------------
+                              .                 6       28.57             6        28.57
+                              1=Kenya          15       71.43            21       100.00
+
+                                         Comfortable with English or Kiswahili?
+
+                                                                 Cumulative    Cumulative
+                               sf_c7    Frequency     Percent     Frequency      Percent
+                               ----------------------------------------------------------
+                               .               6       28.57             6        28.57
+                               0=No            4       19.05            10        47.62
+                               1=Yes          11       52.38            21       100.00
+
+                                                  Ever tested for HIV?
+
+                                                                 Cumulative    Cumulative
+                               sf_c8    Frequency     Percent     Frequency      Percent
+                               ----------------------------------------------------------
+                               .               6       28.57             6        28.57
+                               0=No            7       33.33            13        61.90
+                               1=Yes           8       38.10            21       100.00
+
+                                           Past HIV Test Result (if tested)
+
+                                                                     Cumulative    Cumulative
+                          sf_c9             Frequency     Percent     Frequency      Percent
+                          -------------------------------------------------------------------
+                          .                        6       28.57             6        28.57
+                          -7=Skipped               5       23.81            11        52.38
+                          1=HIV Positive           6       28.57            17        80.95
+                          2=HIV Negative           4       19.05            21       100.00
+
+                                                  Pay through M-pesa?
+
+                                                                 Cumulative    Cumulative
+                              sf_c10    Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+                              .                6       28.57             6        28.57
+                              0=No             3       14.29             9        42.86
+                              1=Yes           12       57.14            21       100.00
+
+                                                  Able to sign name?
+
+                                                                 Cumulative    Cumulative
+                              sf_c11    Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+                              .                6       28.57             6        28.57
+                              0=No             4       19.05            10        47.62
+                              1=Yes           11       52.38            21       100.00
+
+                                             Interested in participating?
+
+                                                                        Cumulative    Cumulative
+                       sf_d12                  Frequency     Percent     Frequency      Percent
+                       -------------------------------------------------------------------------
+                       .                              3       14.29             3        14.29
+                       -7=Skipped                     3       14.29             6        28.57
+                       0=No                           6       28.57            12        57.14
+                       1=Yes                          6       28.57            18        85.71
+                                       1301           1        4.76            19        90.48
+                                       1302           1        4.76            20        95.24
+                                       4005           1        4.76            21       100.00
+
+                                                                              Cumulative    Cumulative
+                 screeningtdatacollectionform_com    Frequency     Percent     Frequency      Percent
+                 -------------------------------------------------------------------------------------
+                                                .           6       28.57             6        28.57
+                                                2          15       71.43            21       100.00
+
+                                                 Race IF OTHER SPECIFY
+
+                                                                  Cumulative    Cumulative
+                              sf_c3_4    Frequency     Percent     Frequency      Percent
+                              ------------------------------------------------------------
+                                               21      100.00            21       100.00
+
+                                                  Job If OTHER SPECIFY
+
+                                                                  Cumulative    Cumulative
+                              sf_c5_2    Frequency     Percent     Frequency      Percent
+                              ------------------------------------------------------------
+                                               21      100.00            21       100.00
+
+                                         Country of residence If OTHER SPECIFY
+
+                                                                  Cumulative    Cumulative
+                              sf_c6_2    Frequency     Percent     Frequency      Percent
+                              ------------------------------------------------------------
+                                               21      100.00            21       100.00
+
+                                                       Initials
+
+                                                                 Cumulative    Cumulative
+                              sf_e14    Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+                                              12       57.14            12        57.14
+                              AB               9       42.86            21       100.00
+
+                                                                   Cumulative    Cumulative
+                             record_id    Frequency     Percent     Frequency      Percent
+                             --------------------------------------------------------------
+                                     .           9       42.86             9        42.86
+                                     1           1        4.76            10        47.62
+                                     2           1        4.76            11        52.38
+                                     3           1        4.76            12        57.14
+                                     4           1        4.76            13        61.90
+                                     5           1        4.76            14        66.67
+                                     6           1        4.76            15        71.43
+                                     7           1        4.76            16        76.19
+                                     8           1        4.76            17        80.95
+                                     9           1        4.76            18        85.71
+                                    10           1        4.76            19        90.48
+                                    11           1        4.76            20        95.24
+                                    12           1        4.76            21       100.00
+
+                                               Study Baseline ID (repeat)
+
+                                                                  Cumulative    Cumulative
+                              sf_a5_1    Frequency     Percent     Frequency      Percent
+                              ------------------------------------------------------------
+                                    .          21      100.00            21       100.00
+
+                                                                 Cumulative    Cumulative
+                              clinic    Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+                                               6       28.57             6        28.57
+                              C1               8       38.10            14        66.67
+                              C2               7       33.33            21       100.00
+
+                                                                  Cumulative    Cumulative
+                             base_age    Frequency     Percent     Frequency      Percent
+                             -------------------------------------------------------------
+                                    .           6       28.57             6        28.57
+                                   27           2        9.52             8        38.10
+                                   29           2        9.52            10        47.62
+                                   38           1        4.76            11        52.38
+                                   39           1        4.76            12        57.14
+                                   40           1        4.76            13        61.90
+                                   42           1        4.76            14        66.67
+                                   43           2        9.52            16        76.19
+                                   46           1        4.76            17        80.95
+                                   51           2        9.52            19        90.48
+                                   58           1        4.76            20        95.24
+                                   60           1        4.76            21       100.00
+
+                                           Age of Screening Data Interviewer
+
+                                                                       Cumulative    Cumulative
+                        sf_interviewer_age    Frequency     Percent     Frequency      Percent
+                        -----------------------------------------------------------------------
+                                         .           6       28.57             6        28.57
+                                        29           4       19.05            10        47.62
+                                        34           6       28.57            16        76.19
+                                        41           2        9.52            18        85.71
+                                        52           3       14.29            21       100.00
+
+                                          Gender of Screening Data Interviewer
+
+                                                                         Cumulative    Cumulative
+                       sf_interviewer_gender    Frequency     Percent     Frequency      Percent
+                       --------------------------------------------------------------------------
+                       .                               6       28.57             6        28.57
+                       1=Male                          5       23.81            11        52.38
+                       2=Female                       10       47.62            21       100.00
+
+                                           Race of Screening Data Interviewer
+
+                                                                        Cumulative    Cumulative
+                        sf_interviewer_race    Frequency     Percent     Frequency      Percent
+                        ------------------------------------------------------------------------
+                        .                             6       28.57             6        28.57
+                        2=African                     8       38.10            14        66.67
+                        3=White                       7       33.33            21       100.00
+                                                   The Jenner System                08:06 Monday, December 7, 2026     8
+
+                                                   The FREQ Procedure
+
+                                                Table of sf_c2 by sf_d12
+
+                    sf_c2(Sex of participant)     sf_d12(Interested in participating?)
+
+                    Frequency|
+                    Percent  |
+                    Row Pct  |
+                    Col Pct  |.       |-7=Skipp|0=No    |1=Yes   |        |        |        |  Total
+                             |        |ed      |        |        |        |        |        |
+                             |        |        |        |        |1301    |1302    |4005    |
+                    ---------+--------+--------+--------+--------+--------+--------+--------+
+                    .        |      3 |      0 |      0 |      0 |      1 |      1 |      1 |      6
+                             |  14.29 |   0.00 |   0.00 |   0.00 |   4.76 |   4.76 |   4.76 |  28.57
+                             |  50.00 |   0.00 |   0.00 |   0.00 |  16.67 |  16.67 |  16.67 |
+                             | 100.00 |   0.00 |   0.00 |   0.00 | 100.00 | 100.00 | 100.00 |
+                    ---------+--------+--------+--------+--------+--------+--------+--------+
+                    1=Male   |      0 |      1 |      2 |      2 |      0 |      0 |      0 |      5
+                             |   0.00 |   4.76 |   9.52 |   9.52 |   0.00 |   0.00 |   0.00 |  23.81
+                             |   0.00 |  20.00 |  40.00 |  40.00 |   0.00 |   0.00 |   0.00 |
+                             |   0.00 |  33.33 |  33.33 |  33.33 |   0.00 |   0.00 |   0.00 |
+                    ---------+--------+--------+--------+--------+--------+--------+--------+
+                    2=Female |      0 |      2 |      4 |      4 |      0 |      0 |      0 |     10
+                             |   0.00 |   9.52 |  19.05 |  19.05 |   0.00 |   0.00 |   0.00 |  47.62
+                             |   0.00 |  20.00 |  40.00 |  40.00 |   0.00 |   0.00 |   0.00 |
+                             |   0.00 |  66.67 |  66.67 |  66.67 |   0.00 |   0.00 |   0.00 |
+                    ---------+--------+--------+--------+--------+--------+--------+--------+
+                    Total           3        3        6        6        1        1        1       21
+                                14.29    14.29    28.57    28.57     4.76     4.76     4.76   100.00
+
+                                                   The Jenner System                08:06 Monday, December 7, 2026     9
+
+                                                   The FREQ Procedure
+
+                                                Table of sf_c2 by sf_d12
+
+                    sf_c2(Sex of participant)     sf_d12(Interested in participating?)
+
+                    Frequency|
+                    Percent  |
+                    Row Pct  |
+                    Col Pct  |.       |-7=Skipp|0=No    |1=Yes   |        |        |        |  Total
+                             |        |ed      |        |        |        |        |        |
+                             |        |        |        |        |1301    |1302    |4005    |
+                    ---------+--------+--------+--------+--------+--------+--------+--------+
+                    .        |      3 |      0 |      0 |      0 |      1 |      1 |      1 |      6
+                             |  14.29 |   0.00 |   0.00 |   0.00 |   4.76 |   4.76 |   4.76 |  28.57
+                             |  50.00 |   0.00 |   0.00 |   0.00 |  16.67 |  16.67 |  16.67 |
+                             | 100.00 |   0.00 |   0.00 |   0.00 | 100.00 | 100.00 | 100.00 |
+                    ---------+--------+--------+--------+--------+--------+--------+--------+
+                    1=Male   |      0 |      1 |      2 |      2 |      0 |      0 |      0 |      5
+                             |   0.00 |   4.76 |   9.52 |   9.52 |   0.00 |   0.00 |   0.00 |  23.81
+                             |   0.00 |  20.00 |  40.00 |  40.00 |   0.00 |   0.00 |   0.00 |
+                             |   0.00 |  33.33 |  33.33 |  33.33 |   0.00 |   0.00 |   0.00 |
+                    ---------+--------+--------+--------+--------+--------+--------+--------+
+                    2=Female |      0 |      2 |      4 |      4 |      0 |      0 |      0 |     10
+                             |   0.00 |   9.52 |  19.05 |  19.05 |   0.00 |   0.00 |   0.00 |  47.62
+                             |   0.00 |  20.00 |  40.00 |  40.00 |   0.00 |   0.00 |   0.00 |
+                             |   0.00 |  66.67 |  66.67 |  66.67 |   0.00 |   0.00 |   0.00 |
+                    ---------+--------+--------+--------+--------+--------+--------+--------+
+                    Total           3        3        6        6        1        1        1       21
+                                14.29    14.29    28.57    28.57     4.76     4.76     4.76   100.00
+
+                                                   The Jenner System                08:06 Monday, December 7, 2026    10
+
+                                                   The FREQ Procedure
+
+                                                Table of sf_c4a by sf_c4
+
+sf_c4a(Age 18+?)     sf_c4(Age at last birthday)
+
+Frequency|
+Percent  |
+Row Pct  |
+Col Pct  |       .|      25|      31|      34|      36|      37|      42|      49|      50|      55|      57|      60|  Total
+---------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+
+.        |      6 |      0 |      0 |      0 |      0 |      0 |      0 |      0 |      0 |      0 |      0 |      0 |      6
+         |  28.57 |   0.00 |   0.00 |   0.00 |   0.00 |   0.00 |   0.00 |   0.00 |   0.00 |   0.00 |   0.00 |   0.00 |  28.57
+         | 100.00 |   0.00 |   0.00 |   0.00 |   0.00 |   0.00 |   0.00 |   0.00 |   0.00 |   0.00 |   0.00 |   0.00 |
+         | 100.00 |   0.00 |   0.00 |   0.00 |   0.00 |   0.00 |   0.00 |   0.00 |   0.00 |   0.00 |   0.00 |   0.00 |
+---------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+
+1=Yes    |      0 |      3 |      1 |      2 |      1 |      1 |      1 |      1 |      1 |      1 |      1 |      2 |     15
+         |   0.00 |  14.29 |   4.76 |   9.52 |   4.76 |   4.76 |   4.76 |   4.76 |   4.76 |   4.76 |   4.76 |   9.52 |  71.43
+         |   0.00 |  20.00 |   6.67 |  13.33 |   6.67 |   6.67 |   6.67 |   6.67 |   6.67 |   6.67 |   6.67 |  13.33 |
+         |   0.00 | 100.00 | 100.00 | 100.00 | 100.00 | 100.00 | 100.00 | 100.00 | 100.00 | 100.00 | 100.00 | 100.00 |
+---------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+
+Total           6        3        1        2        1        1        1        1        1        1        1        2       21
+            28.57    14.29     4.76     9.52     4.76     4.76     4.76     4.76     4.76     4.76     4.76     9.52   100.00
+
+                                                   The Jenner System                08:06 Monday, December 7, 2026    11
+
+                                                   The FREQ Procedure
+
+                                               Table of sf_c4a by sf_d12
+
+                    sf_c4a(Age 18+?)     sf_d12(Interested in participating?)
+
+                    Frequency|
+                    Percent  |
+                    Row Pct  |
+                    Col Pct  |.       |-7=Skipp|0=No    |1=Yes   |        |        |        |  Total
+                             |        |ed      |        |        |        |        |        |
+                             |        |        |        |        |1301    |1302    |4005    |
+                    ---------+--------+--------+--------+--------+--------+--------+--------+
+                    .        |      3 |      0 |      0 |      0 |      1 |      1 |      1 |      6
+                             |  14.29 |   0.00 |   0.00 |   0.00 |   4.76 |   4.76 |   4.76 |  28.57
+                             |  50.00 |   0.00 |   0.00 |   0.00 |  16.67 |  16.67 |  16.67 |
+                             | 100.00 |   0.00 |   0.00 |   0.00 | 100.00 | 100.00 | 100.00 |
+                    ---------+--------+--------+--------+--------+--------+--------+--------+
+                    1=Yes    |      0 |      3 |      6 |      6 |      0 |      0 |      0 |     15
+                             |   0.00 |  14.29 |  28.57 |  28.57 |   0.00 |   0.00 |   0.00 |  71.43
+                             |   0.00 |  20.00 |  40.00 |  40.00 |   0.00 |   0.00 |   0.00 |
+                             |   0.00 | 100.00 | 100.00 | 100.00 |   0.00 |   0.00 |   0.00 |
+                    ---------+--------+--------+--------+--------+--------+--------+--------+
+                    Total           3        3        6        6        1        1        1       21
+                                14.29    14.29    28.57    28.57     4.76     4.76     4.76   100.00
+
+                                                   The Jenner System                08:06 Monday, December 7, 2026    12
+
+                                                   The FREQ Procedure
+
+                                                Table of sf_c5 by sf_d12
+
+               sf_c5(Job)         sf_d12(Interested in participating?)
+
+               Frequency         |
+               Percent           |
+               Row Pct           |
+               Col Pct           |.       |-7=Skipp|0=No    |1=Yes   |        |        |        |  Total
+                                 |        |ed      |        |        |        |        |        |
+                                 |        |        |        |        |1301    |1302    |4005    |
+               ------------------+--------+--------+--------+--------+--------+--------+--------+
+               .                 |      3 |      0 |      0 |      0 |      1 |      1 |      1 |      6
+                                 |  14.29 |   0.00 |   0.00 |   0.00 |   4.76 |   4.76 |   4.76 |  28.57
+                                 |  50.00 |   0.00 |   0.00 |   0.00 |  16.67 |  16.67 |  16.67 |
+                                 | 100.00 |   0.00 |   0.00 |   0.00 | 100.00 | 100.00 | 100.00 |
+               ------------------+--------+--------+--------+--------+--------+--------+--------+
+               1=Truck Driver    |      0 |      0 |      6 |      5 |      0 |      0 |      0 |     11
+                                 |   0.00 |   0.00 |  28.57 |  23.81 |   0.00 |   0.00 |   0.00 |  52.38
+                                 |   0.00 |   0.00 |  54.55 |  45.45 |   0.00 |   0.00 |   0.00 |
+                                 |   0.00 |   0.00 | 100.00 |  83.33 |   0.00 |   0.00 |   0.00 |
+               ------------------+--------+--------+--------+--------+--------+--------+--------+
+               2=Other Profession|      0 |      3 |      0 |      1 |      0 |      0 |      0 |      4
+                                 |   0.00 |  14.29 |   0.00 |   4.76 |   0.00 |   0.00 |   0.00 |  19.05
+                                 |   0.00 |  75.00 |   0.00 |  25.00 |   0.00 |   0.00 |   0.00 |
+                                 |   0.00 | 100.00 |   0.00 |  16.67 |   0.00 |   0.00 |   0.00 |
+               ------------------+--------+--------+--------+--------+--------+--------+--------+
+               Total                    3        3        6        6        1        1        1       21
+                                    14.29    14.29    28.57    28.57     4.76     4.76     4.76   100.00
+
+                                                   The Jenner System                08:06 Monday, December 7, 2026    13
+
+                                                   The FREQ Procedure
+
+                                                Table of sf_c6 by sf_d12
+
+                    sf_c6(Country of Residence)     sf_d12(Interested in participating?)
+
+                    Frequency|
+                    Percent  |
+                    Row Pct  |
+                    Col Pct  |.       |-7=Skipp|0=No    |1=Yes   |        |        |        |  Total
+                             |        |ed      |        |        |        |        |        |
+                             |        |        |        |        |1301    |1302    |4005    |
+                    ---------+--------+--------+--------+--------+--------+--------+--------+
+                    .        |      3 |      0 |      0 |      0 |      1 |      1 |      1 |      6
+                             |  14.29 |   0.00 |   0.00 |   0.00 |   4.76 |   4.76 |   4.76 |  28.57
+                             |  50.00 |   0.00 |   0.00 |   0.00 |  16.67 |  16.67 |  16.67 |
+                             | 100.00 |   0.00 |   0.00 |   0.00 | 100.00 | 100.00 | 100.00 |
+                    ---------+--------+--------+--------+--------+--------+--------+--------+
+                    1=Kenya  |      0 |      3 |      6 |      6 |      0 |      0 |      0 |     15
+                             |   0.00 |  14.29 |  28.57 |  28.57 |   0.00 |   0.00 |   0.00 |  71.43
+                             |   0.00 |  20.00 |  40.00 |  40.00 |   0.00 |   0.00 |   0.00 |
+                             |   0.00 | 100.00 | 100.00 | 100.00 |   0.00 |   0.00 |   0.00 |
+                    ---------+--------+--------+--------+--------+--------+--------+--------+
+                    Total           3        3        6        6        1        1        1       21
+                                14.29    14.29    28.57    28.57     4.76     4.76     4.76   100.00
+
+                                                   The Jenner System                08:06 Monday, December 7, 2026    14
+
+                                                   The FREQ Procedure
+
+                                                Table of sf_c7 by sf_d12
+
+                    sf_c7(Comfortable with English or Kiswahili?)
+                              sf_d12(Interested in participating?)
+
+                    Frequency|
+                    Percent  |
+                    Row Pct  |
+                    Col Pct  |.       |-7=Skipp|0=No    |1=Yes   |        |        |        |  Total
+                             |        |ed      |        |        |        |        |        |
+                             |        |        |        |        |1301    |1302    |4005    |
+                    ---------+--------+--------+--------+--------+--------+--------+--------+
+                    .        |      3 |      0 |      0 |      0 |      1 |      1 |      1 |      6
+                             |  14.29 |   0.00 |   0.00 |   0.00 |   4.76 |   4.76 |   4.76 |  28.57
+                             |  50.00 |   0.00 |   0.00 |   0.00 |  16.67 |  16.67 |  16.67 |
+                             | 100.00 |   0.00 |   0.00 |   0.00 | 100.00 | 100.00 | 100.00 |
+                    ---------+--------+--------+--------+--------+--------+--------+--------+
+                    0=No     |      0 |      0 |      2 |      2 |      0 |      0 |      0 |      4
+                             |   0.00 |   0.00 |   9.52 |   9.52 |   0.00 |   0.00 |   0.00 |  19.05
+                             |   0.00 |   0.00 |  50.00 |  50.00 |   0.00 |   0.00 |   0.00 |
+                             |   0.00 |   0.00 |  33.33 |  33.33 |   0.00 |   0.00 |   0.00 |
+                    ---------+--------+--------+--------+--------+--------+--------+--------+
+                    1=Yes    |      0 |      3 |      4 |      4 |      0 |      0 |      0 |     11
+                             |   0.00 |  14.29 |  19.05 |  19.05 |   0.00 |   0.00 |   0.00 |  52.38
+                             |   0.00 |  27.27 |  36.36 |  36.36 |   0.00 |   0.00 |   0.00 |
+                             |   0.00 | 100.00 |  66.67 |  66.67 |   0.00 |   0.00 |   0.00 |
+                    ---------+--------+--------+--------+--------+--------+--------+--------+
+                    Total           3        3        6        6        1        1        1       21
+                                14.29    14.29    28.57    28.57     4.76     4.76     4.76   100.00
+
+                                                   The Jenner System                08:06 Monday, December 7, 2026    15
+
+                                                   The FREQ Procedure
+
+                                               Table of sf_c10 by sf_d12
+
+                    sf_c10(Pay through M-pesa?)     sf_d12(Interested in participating?)
+
+                    Frequency|
+                    Percent  |
+                    Row Pct  |
+                    Col Pct  |.       |-7=Skipp|0=No    |1=Yes   |        |        |        |  Total
+                             |        |ed      |        |        |        |        |        |
+                             |        |        |        |        |1301    |1302    |4005    |
+                    ---------+--------+--------+--------+--------+--------+--------+--------+
+                    .        |      3 |      0 |      0 |      0 |      1 |      1 |      1 |      6
+                             |  14.29 |   0.00 |   0.00 |   0.00 |   4.76 |   4.76 |   4.76 |  28.57
+                             |  50.00 |   0.00 |   0.00 |   0.00 |  16.67 |  16.67 |  16.67 |
+                             | 100.00 |   0.00 |   0.00 |   0.00 | 100.00 | 100.00 | 100.00 |
+                    ---------+--------+--------+--------+--------+--------+--------+--------+
+                    0=No     |      0 |      0 |      1 |      2 |      0 |      0 |      0 |      3
+                             |   0.00 |   0.00 |   4.76 |   9.52 |   0.00 |   0.00 |   0.00 |  14.29
+                             |   0.00 |   0.00 |  33.33 |  66.67 |   0.00 |   0.00 |   0.00 |
+                             |   0.00 |   0.00 |  16.67 |  33.33 |   0.00 |   0.00 |   0.00 |
+                    ---------+--------+--------+--------+--------+--------+--------+--------+
+                    1=Yes    |      0 |      3 |      5 |      4 |      0 |      0 |      0 |     12
+                             |   0.00 |  14.29 |  23.81 |  19.05 |   0.00 |   0.00 |   0.00 |  57.14
+                             |   0.00 |  25.00 |  41.67 |  33.33 |   0.00 |   0.00 |   0.00 |
+                             |   0.00 | 100.00 |  83.33 |  66.67 |   0.00 |   0.00 |   0.00 |
+                    ---------+--------+--------+--------+--------+--------+--------+--------+
+                    Total           3        3        6        6        1        1        1       21
+                                14.29    14.29    28.57    28.57     4.76     4.76     4.76   100.00
+
+                                                   The Jenner System                08:06 Monday, December 7, 2026    16
+
+                                                   The FREQ Procedure
+
+                                               Table of sf_c11 by sf_d12
+
+                    sf_c11(Able to sign name?)     sf_d12(Interested in participating?)
+
+                    Frequency|
+                    Percent  |
+                    Row Pct  |
+                    Col Pct  |.       |-7=Skipp|0=No    |1=Yes   |        |        |        |  Total
+                             |        |ed      |        |        |        |        |        |
+                             |        |        |        |        |1301    |1302    |4005    |
+                    ---------+--------+--------+--------+--------+--------+--------+--------+
+                    .        |      3 |      0 |      0 |      0 |      1 |      1 |      1 |      6
+                             |  14.29 |   0.00 |   0.00 |   0.00 |   4.76 |   4.76 |   4.76 |  28.57
+                             |  50.00 |   0.00 |   0.00 |   0.00 |  16.67 |  16.67 |  16.67 |
+                             | 100.00 |   0.00 |   0.00 |   0.00 | 100.00 | 100.00 | 100.00 |
+                    ---------+--------+--------+--------+--------+--------+--------+--------+
+                    0=No     |      0 |      1 |      3 |      0 |      0 |      0 |      0 |      4
+                             |   0.00 |   4.76 |  14.29 |   0.00 |   0.00 |   0.00 |   0.00 |  19.05
+                             |   0.00 |  25.00 |  75.00 |   0.00 |   0.00 |   0.00 |   0.00 |
+                             |   0.00 |  33.33 |  50.00 |   0.00 |   0.00 |   0.00 |   0.00 |
+                    ---------+--------+--------+--------+--------+--------+--------+--------+
+                    1=Yes    |      0 |      2 |      3 |      6 |      0 |      0 |      0 |     11
+                             |   0.00 |   9.52 |  14.29 |  28.57 |   0.00 |   0.00 |   0.00 |  52.38
+                             |   0.00 |  18.18 |  27.27 |  54.55 |   0.00 |   0.00 |   0.00 |
+                             |   0.00 |  66.67 |  50.00 | 100.00 |   0.00 |   0.00 |   0.00 |
+                    ---------+--------+--------+--------+--------+--------+--------+--------+
+                    Total           3        3        6        6        1        1        1       21
+                                14.29    14.29    28.57    28.57     4.76     4.76     4.76   100.00
+
+                                                   The Jenner System                08:06 Monday, December 7, 2026    17
+
+                                                   The FREQ Procedure
+
+                                                Table of sf_c8 by sf_c9
+
+                                 sf_c8(Ever tested for HIV?)
+                                           sf_c9(Past HIV Test Result (if tested))
+
+                                 Frequency|
+                                 Percent  |
+                                 Row Pct  |
+                                 Col Pct  |.       |-7=Skipp|1=HIV Po|2=HIV Ne|  Total
+                                          |        |ed      |sitive  |gative  |
+                                 ---------+--------+--------+--------+--------+
+                                 .        |      6 |      0 |      0 |      0 |      6
+                                          |  28.57 |   0.00 |   0.00 |   0.00 |  28.57
+                                          | 100.00 |   0.00 |   0.00 |   0.00 |
+                                          | 100.00 |   0.00 |   0.00 |   0.00 |
+                                 ---------+--------+--------+--------+--------+
+                                 0=No     |      0 |      2 |      3 |      2 |      7
+                                          |   0.00 |   9.52 |  14.29 |   9.52 |  33.33
+                                          |   0.00 |  28.57 |  42.86 |  28.57 |
+                                          |   0.00 |  40.00 |  50.00 |  50.00 |
+                                 ---------+--------+--------+--------+--------+
+                                 1=Yes    |      0 |      3 |      3 |      2 |      8
+                                          |   0.00 |  14.29 |  14.29 |   9.52 |  38.10
+                                          |   0.00 |  37.50 |  37.50 |  25.00 |
+                                          |   0.00 |  60.00 |  50.00 |  50.00 |
+                                 ---------+--------+--------+--------+--------+
+                                 Total           6        5        6        4       21
+                                             28.57    23.81    28.57    19.05   100.00
+
+                                                   The Jenner System                08:06 Monday, December 7, 2026    18
+
+                                                   The FREQ Procedure
+
+                                                Table of sf_c9 by sf_d12
+
+                 sf_c9(Past HIV Test Result (if tested))     sf_d12(Interested in participating?)
+
+                 Frequency     |
+                 Percent       |
+                 Row Pct       |
+                 Col Pct       |.       |-7=Skipp|0=No    |1=Yes   |        |        |        |  Total
+                               |        |ed      |        |        |        |        |        |
+                               |        |        |        |        |1301    |1302    |4005    |
+                 --------------+--------+--------+--------+--------+--------+--------+--------+
+                 .             |      3 |      0 |      0 |      0 |      1 |      1 |      1 |      6
+                               |  14.29 |   0.00 |   0.00 |   0.00 |   4.76 |   4.76 |   4.76 |  28.57
+                               |  50.00 |   0.00 |   0.00 |   0.00 |  16.67 |  16.67 |  16.67 |
+                               | 100.00 |   0.00 |   0.00 |   0.00 | 100.00 | 100.00 | 100.00 |
+                 --------------+--------+--------+--------+--------+--------+--------+--------+
+                 -7=Skipped    |      0 |      1 |      3 |      1 |      0 |      0 |      0 |      5
+                               |   0.00 |   4.76 |  14.29 |   4.76 |   0.00 |   0.00 |   0.00 |  23.81
+                               |   0.00 |  20.00 |  60.00 |  20.00 |   0.00 |   0.00 |   0.00 |
+                               |   0.00 |  33.33 |  50.00 |  16.67 |   0.00 |   0.00 |   0.00 |
+                 --------------+--------+--------+--------+--------+--------+--------+--------+
+                 1=HIV Positive|      0 |      1 |      2 |      3 |      0 |      0 |      0 |      6
+                               |   0.00 |   4.76 |   9.52 |  14.29 |   0.00 |   0.00 |   0.00 |  28.57
+                               |   0.00 |  16.67 |  33.33 |  50.00 |   0.00 |   0.00 |   0.00 |
+                               |   0.00 |  33.33 |  33.33 |  50.00 |   0.00 |   0.00 |   0.00 |
+                 --------------+--------+--------+--------+--------+--------+--------+--------+
+                 2=HIV Negative|      0 |      1 |      1 |      2 |      0 |      0 |      0 |      4
+                               |   0.00 |   4.76 |   4.76 |   9.52 |   0.00 |   0.00 |   0.00 |  19.05
+                               |   0.00 |  25.00 |  25.00 |  50.00 |   0.00 |   0.00 |   0.00 |
+                               |   0.00 |  33.33 |  16.67 |  33.33 |   0.00 |   0.00 |   0.00 |
+                 --------------+--------+--------+--------+--------+--------+--------+--------+
+                 Total                3        3        6        6        1        1        1       21
+                                  14.29    14.29    28.57    28.57     4.76     4.76     4.76   100.00
+
