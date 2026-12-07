@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-07T08:06:56.137131Z",
+  "_captured_run_id": "r_7e90d1d8660d426ebff25ecd2d9268bb",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.INT has 4 observations and 4 variables.",
+    "NOTE: The data set WORK.BASE_2 has 15 observations and 3 variables.",
+    "NOTE: The data set EPI.ASSIGNMENT_1C_BA_DATASET has 18 observations and 28 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

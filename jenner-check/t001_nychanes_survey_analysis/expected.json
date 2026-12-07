@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-07T08:06:52.988404Z",
+  "_captured_run_id": "r_58e671b4b3724c8b8b5acdf8f8350319",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set EPI.NYCHANES13 has 60 observations and 16 variables.",
+    "NOTE: The data set WORK.NYCSUBSET has 60 observations and 18 variables.",
+    "NOTE: The data set WORK.NYCSUBSET has 58 observations and 20 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

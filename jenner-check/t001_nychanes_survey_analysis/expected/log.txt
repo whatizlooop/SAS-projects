@@ -1,0 +1,502 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* stand-in rows for the NYC HANES 2013 extract the script reads from libname epi */
+4          libname epi './';
+NOTE: Library EPI assigned path=./.
+5          data epi.nychanes13;
+6          length DMQ_5 $2 DMQ_6 $2;
+7          input EDU DMQ_7YEAR DMQ_A DMQ_5 $ GENDER INC25K EDU3CAT HUQ_9 HIQ_1 CAPI_WT BOROSTRATUM PSUNEST RACE AGEGRP3C INQ_4;
+8          DMQ_6 = ' ';
+9          datalines;
+70         ;
+71         run;
+NOTE: DATA EPI.NYCHANES13
+
+NOTE: Processing inline DATALINES (60 lines)
+
+NOTE: The data set EPI.NYCHANES13 has 60 observations and 16 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+72
+73
+74         *\Data Import*;
+75         libname epi './';
+NOTE: Library EPI assigned path=./.
+76
+77         *\checking all variables present in raw dataset\;
+78         proc contents data=epi.nychanes13;
+79
+80
+81         *WHOLE POPulation - subest required variables ;
+82         data nycsubset;
+NOTE: PROC CONTENTS data=EPI.NYCHANES13
+
+83         set epi.nychanes13;
+84         keep EDU DMQ_7YEAR DMQ_A DMQ_5 DMQ_6 GENDER INC25K EDU3CAT HUQ_9 HIQ_1 CAPI_WT BOROSTRATUM PSUNEST RACE AGEGRP3C INQ_4;
+85
+86         *------------------CLEANING DATA----------------*
+87
+88         *Formats for each varaible from NYU;
+89         proc format ;
+NOTE: DATA WORK.NYCSUBSET
+
+
+NOTE: There were 60 observations read from the data set EPI.NYCHANES13.
+NOTE: The data set WORK.NYCSUBSET has 60 observations and 16 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+90         Value RACE
+91         1 =  '  1: Non-Hispanic White'
+92         2 =  '  2: Non-Hispanic Black'
+93         3 =  '  3: Hispanic'
+94         4 =  '  4: Asian'
+95         5 =  '  5: Other'
+96         .D  =   " .D: Don't know"
+97         .R  =  ' .R: Refusal'
+98         .  =  '.: Legit skip';
+99         Value GENDER
+100        1 =  '  1: Male'
+101        2 =  '  2: Female';
+102        Value INTYFMT
+103        .D =   " .D: Don't know"
+104        .R =  ' .R: Refusal'
+105        . =  '.: Legit skip';
+106        Value NUM2FMT
+107        . =  '.: Legit skip';
+108        Value INC25K
+109        1 =  '  1: Less than $25,000'
+110        2 =  '  2: $25,000 - $49,999'
+111        3 =  '  3: $50,000 - $74,999'
+112        4 =  '  4: $75,000 - $99,999'
+113        5 =  '  5: $100,000  or more'
+114        .D  =   " .D: Don't know"
+115        .R  =  ' .R: Refusal'
+116        .  =  '.: Legit skip';
+117        Value EDU3CAT
+118        1 =  "  1: High school diploma or less"
+119        2 =   " 2: Some college or associate's degree"
+120        3 =  "  3: College graduate or more"
+121        .D  =   " .D: Don't know"
+122        .R  =  " .R: Refusal"
+123        .  =  ".: Legit skip";
+124        Value TE_3F
+125        1 =  '  1: Yes'
+126        2 =  '  2: No'
+127        .D  =   " .D: Don't know"
+128        .R  =  ' .R: Refusal'
+129        .  =  '.: Legit skip';
+130        Value NUM6FMT
+131        0 =  '  0: No value'
+132        .D =   " .D: Don't know"
+133        .R =  ' .R: Refusal'
+134        . =  '.: Legit skip';
+135        value bornwhere
+136        1= "1= US Born"
+137        2= "2= Foreign";
+138        Value $COUNTRY
+139        '10'   =  '  10: United States'
+140        '11'   =  '  11: Puerto Rico'
+141        '12'   =  '  12: Dominican Republic'
+142        '13'   =  '  13: Jamaica'
+143        '14'   =  '  14: Mexico'
+144        '15'   =  '  15: China'
+145        '16'   =  '  16: Russia'
+146        '17'   =  '  17: Guyana'
+147        '18'   =  '  18: Ecuador'
+148        '19'   =  '  19: Haiti'
+149        '20'   =  '  20: India'
+150        '21'   =  '  21: Korea'
+151        '22'   =  '  22: Trinidad and Tobago'
+152        '23'   =  '  23: Colombia'
+153        '24'   =  '  24: United Kingdom'
+154        '25'   =  '  25: Philippines'
+155        '26'   =  '  26: Italy'
+156        '27'   =  '  27: Ireland'
+157        '28'   =  '  28: Japan'
+158        '29'   =  '  29: Ukraine'
+159        '30'   =  '  30: Germany'
+160        '66'   =  '  66: Other'
+161        'DN'   =   "DN: Don't know"
+162        'R'   =  'R: Refusal'
+163        ''  =  '<Space>: Legit skip';
+164        Value $CHARF
+165        'DN'   =   "DN: Don't know"
+166        'R'   =  'R: Refusal'
+167        ''  =  '<Space>: Legit skip';
+168        Value AGEGRP3CAT
+169        1 =  '  1: 20-34'
+170        2 =  '  2: 35-64'
+171        3 =  '  3: 65 and over'
+172        .D  =   " .D: Don't know"
+173        .R  =  ' .R: Refusal'
+174        .  =  '.: Legit skip';
+175        Value TE_77F
+176        1 =  '  1: $20,000 or more'
+177        2 =  '  2: Less than $20,000'
+178        .D  =   " .D: Don't know"
+179        .R  =  ' .R: Refusal'
+180        . =  '.: Legit skip';
+181        Value INQCOMB
+182        1 =  ' 1: less than $25,000'
+183        2 =  '  2: more than $25,000'
+184        ;
+185        Value EDUFMT
+186        1 =  '  1: < High School'
+187        2 =  '  2: >=   High School'
+188        .D  =   " .D: Don't know"
+189        .R  =  ' .R: Refusal'
+190        .  =  '.: Legit skip'
+191        ;
+192
+193
+194        *Applying formats data nycsubset;
+195        data nycsubset;
+NOTE: PROC FORMAT library=WORK
+
+NOTE: FORMAT RACE defined (8 ranges).
+NOTE: FORMAT GENDER defined (2 ranges).
+NOTE: FORMAT INTYFMT defined (3 ranges).
+NOTE: FORMAT NUM2FMT defined (1 ranges).
+NOTE: FORMAT INC25K defined (8 ranges).
+NOTE: FORMAT EDU3CAT defined (6 ranges).
+NOTE: FORMAT TE_3F defined (5 ranges).
+NOTE: FORMAT NUM6FMT defined (4 ranges).
+NOTE: FORMAT bornwhere defined (2 ranges).
+NOTE: FORMAT $COUNTRY defined (25 ranges).
+NOTE: FORMAT $CHARF defined (3 ranges).
+NOTE: FORMAT AGEGRP3CAT defined (6 ranges).
+NOTE: FORMAT TE_77F defined (5 ranges).
+NOTE: FORMAT INQCOMB defined (2 ranges).
+NOTE: FORMAT EDUFMT defined (5 ranges).
+196        set nycsubset;
+197        format
+198        	DMQ_7YEAR INTYFMT.
+199        	DMQ_A INTYFMT.
+200        	DMQ_5 $COUNTRY.
+201        	DMQ_6 $CHARF.
+202        	GENDER GENDER.
+203        	INC25K INC25K.
+204        	EDU3CAT EDU3CAT.
+205        	HUQ_9 TE_3F.
+206        	HIQ_1 TE_3F.
+207        	RACE RACE.
+208        	CAPI_WT NUM6FMT.
+209        	BOROSTRATUM NUM6FMT.
+210        	PSUNEST NUM6FMT.
+211        	AGEGRP3C AGEGRP3CAT.
+212        	EDU EDUFMT.;
+213        run;
+NOTE: DATA WORK.NYCSUBSET
+
+
+NOTE: There were 60 observations read from the data set WORK.NYCSUBSET.
+NOTE: The data set WORK.NYCSUBSET has 60 observations and 16 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+214
+215        *---------------------Cleaning--------------*
+216        *creating variables for Lentgh of stay and age of move;
+217        data nycsubset;
+218        set nycsubset;
+219        US_time = 2014-DMQ_7YEAR;
+220        Age_reloc = 2014-DMQ_A;
+221        label US_time = Length of stay in US;
+222        label Age_reloc = Age of relocation to US;
+223        run;
+NOTE: DATA WORK.NYCSUBSET
+
+NOTE: Missing values were generated as a result of performing an operation on missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      21 at 219:15   21 at 220:17
+
+NOTE: There were 60 observations read from the data set WORK.NYCSUBSET.
+NOTE: The data set WORK.NYCSUBSET has 60 observations and 18 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+224
+225        *checking US born vs Non-US-Born;
+226        proc freq data=epi.nychanes13;
+227        table DMQ_5;
+228        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+229        *\DMQ_5-4 dont knows and 4 refused, nothing missing";
+230
+231        *checking if any of the DMQ7YEAR overlaps with DMQ_5 =10 or DN or R*;
+232        proc freq data=epi.nychanes13;
+233        table DMQ_5*DMQ_7YEAR;
+234        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+235        *
+236
+237        *8 people were deleted as it's a small number and none corrosponded to DMQ_7YEAR*;
+238        *This variable will allow for use of DOMAIN function for our subset;
+239        data nycsubset;
+240        set nycsubset;
+241        if DMQ_5 = 'DN' then DELETE;
+242        if DMQ_5 = 'R' then DELETE;
+243        if DMQ_5 = 10 then BORN = 1; *US Born;
+244        if DMQ_5 ne 10 then BORN =2; *Foreign Born;
+245        label BORN = Where was R Born;
+246        format BORN bornwhere.;
+247        run;
+NOTE: DATA WORK.NYCSUBSET
+
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      243:4   244:4
+
+NOTE: There were 60 observations read from the data set WORK.NYCSUBSET.
+NOTE: The data set WORK.NYCSUBSET has 58 observations and 19 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+248
+249        proc freq data=nycsubset;
+250        TABLE BORN;
+251        TABLE BORN*HUQ_9;
+252        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+253
+254        *Collapsing income to 2 catagories, >25k = 2 and <25k =1
+255        data nycsubset;
+256        data nycsubset;
+257        set nycsubset;
+258        if INC25k in(1 ) then INC = 1;
+259        else if INC25k in (2 3 4 5) then INC = 2;
+260        format INC INQCOMB.;
+261        label INC = Income;
+262        run;
+NOTE: DATA WORK.NYCSUBSET
+
+
+NOTE: There were 58 observations read from the data set WORK.NYCSUBSET.
+NOTE: The data set WORK.NYCSUBSET has 58 observations and 20 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+263
+264        *Checking final subset data*;
+265        proc contents data = nycsubset;
+266
+267
+268        *----------------------- Descriptive Stats for Table 1----------*;
+269        *foreign born *outcome;
+270
+271        PROC SURVEYFREQ  data=nycsubset;
+NOTE: PROC CONTENTS data=WORK.NYCSUBSET
+
+272        TABLE BORN;
+273        TABLES  BORN*HUQ_9/row chisq;
+274        STRATA BOROSTRATUM;
+275        CLUSTER PSUNEST;
+276        WEIGHT CAPI_WT;
+277        run;
+NOTE: PROC SURVEYFREQ data=WORK.NYCSUBSET
+
+NOTE: PROC SURVEYFREQ completed.
+278
+279
+280        *race x outcome*;
+281        PROC SURVEYFREQ  data=nycsubset;
+282        TABLES  BORN*race*HUQ_9/row chisq;
+283        STRATA BOROSTRATUM;
+284        CLUSTER PSUNEST;
+285        WEIGHT CAPI_WT;
+286        RUN;
+NOTE: PROC SURVEYFREQ data=WORK.NYCSUBSET
+
+NOTE: PROC SURVEYFREQ completed.
+287
+288        *  income x outcome*;
+289        PROC SURVEYFREQ  data=nycsubset;
+290        TABLES  BORN*INC*HUQ_9/row chisq;
+291        STRATA BOROSTRATUM;
+292        CLUSTER PSUNEST;
+293        WEIGHT CAPI_WT;
+294        RUN;
+NOTE: PROC SURVEYFREQ data=WORK.NYCSUBSET
+
+NOTE: PROC SURVEYFREQ completed.
+295
+296        *SEX x Outcome*;
+297        PROC SURVEYFREQ  data=nycsubset;
+298        TABLES  BORN*gender*HUQ_9/row chisq;
+299        STRATA BOROSTRATUM;
+300        CLUSTER PSUNEST;
+301        WEIGHT CAPI_WT;
+302        RUN;
+NOTE: PROC SURVEYFREQ data=WORK.NYCSUBSET
+
+NOTE: PROC SURVEYFREQ completed.
+303
+304        *Eduation x Outcome*;
+305        PROC SURVEYFREQ  data=nycsubset;
+306        TABLES  BORN*EDU*HUQ_9/row chisq;
+307        STRATA BOROSTRATUM;
+308        CLUSTER PSUNEST;
+309        WEIGHT CAPI_WT;
+310        RUN;
+NOTE: PROC SURVEYFREQ data=WORK.NYCSUBSET
+
+NOTE: PROC SURVEYFREQ completed.
+311
+312
+313        *Health Care Access x Outcome*;
+314        PROC SURVEYFREQ  data=nycsubset;
+315        TABLES  BORN*HIQ_1*HUQ_9/row chisq;
+316        STRATA BOROSTRATUM;
+317        CLUSTER PSUNEST;
+318        WEIGHT CAPI_WT;
+319        RUN;
+NOTE: PROC SURVEYFREQ data=WORK.NYCSUBSET
+
+NOTE: PROC SURVEYFREQ completed.
+320
+321        **Age(age of R) x outcome*;
+322        PROC SURVEYFREQ  data=nycsubset;
+323        TABLES  BORN*AGEGRP3C*HUQ_9/row chisq;
+324        STRATA BOROSTRATUM;
+325        CLUSTER PSUNEST;
+326        WEIGHT CAPI_WT;
+327        RUN;
+NOTE: PROC SURVEYFREQ data=WORK.NYCSUBSET
+
+NOTE: PROC SURVEYFREQ completed.
+328
+329
+330        **-----------------univariate logistic --------------*;
+331        *length og stay;
+332        PROC SURVEYLOGISTIC  data=nycsubset;
+333        Model HUQ_9 = US_time ;
+334        STRATA BOROSTRATUM;
+335        CLUSTER PSUNEST;
+336        WEIGHT CAPI_WT;
+337        DOMAIN BORN('2= Foreign');
+338        RUN;
+NOTE: PROC SURVEYLOGISTIC data=WORK.NYCSUBSET
+
+NOTE: PROC SURVEYLOGISTIC completed.
+339
+340        *Age of relocation;
+341        PROC SURVEYLOGISTIC  data=nycsubset;
+342        Model HUQ_9 = age_Reloc ;
+343        STRATA BOROSTRATUM;
+344        CLUSTER PSUNEST;
+345        WEIGHT CAPI_WT;
+346        DOMAIN BORN('2= Foreign');
+347        RUN;
+NOTE: PROC SURVEYLOGISTIC data=WORK.NYCSUBSET
+
+NOTE: PROC SURVEYLOGISTIC completed.
+348
+349        *gender;
+350        PROC SURVEYLOGISTIC  data=nycsubset;
+351        class GENDER (ref="1: Male") /param=ref;
+352        Model HUQ_9 = gender ;
+353        STRATA BOROSTRATUM;
+354        CLUSTER PSUNEST;
+355        WEIGHT CAPI_WT;
+356        DOMAIN BORN('2= Foreign');
+357        RUN;
+NOTE: PROC SURVEYLOGISTIC data=WORK.NYCSUBSET
+
+NOTE: PROC SURVEYLOGISTIC completed.
+358
+359
+360
+361        *income;
+362        PROC SURVEYLOGISTIC  data=nycsubset;
+363        class INC (ref = " 1: less than $25,000") /param=ref;
+364        Model HUQ_9 = INC;
+365        STRATA BOROSTRATUM;
+366        CLUSTER PSUNEST;
+367        WEIGHT CAPI_WT;
+368        DOMAIN BORN('2= Foreign');
+369        RUN;
+NOTE: PROC SURVEYLOGISTIC data=WORK.NYCSUBSET
+
+NOTE: PROC SURVEYLOGISTIC completed.
+370
+371
+372
+373
+374        *Education;
+375        PROC SURVEYLOGISTIC  data=nycsubset;
+376        class EDU (ref= " 1: < High School") /param=ref;
+377        Model HUQ_9 = EDU;
+378        STRATA BOROSTRATUM;
+379        CLUSTER PSUNEST;
+380        WEIGHT CAPI_WT;
+381        DOMAIN BORN('2= Foreign');
+382        RUN;
+NOTE: PROC SURVEYLOGISTIC data=WORK.NYCSUBSET
+
+NOTE: PROC SURVEYLOGISTIC completed.
+383
+384        *Health access;
+385        PROC SURVEYLOGISTIC  data=nycsubset;
+386        class HIQ_1 (ref="2: No") /param=ref;
+387        Model HUQ_9 = HIQ_1;
+388        STRATA BOROSTRATUM;
+389        CLUSTER PSUNEST;
+390        WEIGHT CAPI_WT;
+391        DOMAIN BORN('2= Foreign');
+392        RUN;
+NOTE: PROC SURVEYLOGISTIC data=WORK.NYCSUBSET
+
+NOTE: PROC SURVEYLOGISTIC completed.
+393
+394        *Race;
+395        PROC SURVEYLOGISTIC  data=nycsubset;
+396        class race(ref="1: Non-Hispanic White") /param=ref;
+397        Model HUQ_9 = race;
+398        STRATA BOROSTRATUM;
+399        CLUSTER PSUNEST;
+400        WEIGHT CAPI_WT;
+401        DOMAIN BORN('2= Foreign');
+402        RUN;
+NOTE: PROC SURVEYLOGISTIC data=WORK.NYCSUBSET
+
+NOTE: PROC SURVEYLOGISTIC completed.
+403
+404        *Age;
+405        PROC SURVEYLOGISTIC  data=nycsubset;
+406        class AGEGRP3C(ref="1: 20-34") /param=ref;
+407        Model HUQ_9 = AGEGRP3C;
+408        STRATA BOROSTRATUM;
+409        CLUSTER PSUNEST;
+410        WEIGHT CAPI_WT;
+411        DOMAIN BORN('2= Foreign');
+412        RUN;
+NOTE: PROC SURVEYLOGISTIC data=WORK.NYCSUBSET
+
+NOTE: PROC SURVEYLOGISTIC completed.
+413
+414
+415        **----------------multivariate logistic -----*;
+416
+417        PROC SURVEYLOGISTIC  data=nycsubset;
+418        class GENDER (ref="1: Male")
+419        INC (ref = " 1: less than $25,000")
+420         EDU (ref= " 1: < High School")
+421         race(ref="1: Non-Hispanic White")
+422         HIQ_1 (ref="2: No")
+423         AGEGRP3C(ref="1: 20-34") /param=ref;
+424        Model HUQ_9 = US_time US_time race GENDER INC EDU HIQ_1 AGEGRP3C Age_Reloc US_time*Age_Reloc;
+425        STRATA BOROSTRATUM;
+426        CLUSTER PSUNEST;
+427        WEIGHT CAPI_WT;
+428        DOMAIN BORN('2= Foreign');
+429        RUN;
+NOTE: PROC SURVEYLOGISTIC data=WORK.NYCSUBSET
+
+NOTE: PROC SURVEYLOGISTIC completed.
+430
+431        *keeping collapsed education but not collasuingincom

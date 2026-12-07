@@ -1,0 +1,710 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* stand-in rows for the four files the script reads with PROC IMPORT
+4             (InterviewerData, BaselineData, ScreeningData1, ScreeningData2) */
+5          libname epi './';
+NOTE: Library EPI assigned path=./.
+6
+7          data int;
+8          infile datalines dsd;
+9          length Interviewer $20 Gender $10 race $10;
+10         input Interviewer $ Gender $ race $ Age;
+11         datalines;
+16         ;
+17         run;
+NOTE: DATA WORK.INT
+
+NOTE: Processing inline DATALINES (4 lines)
+
+NOTE: The data set WORK.INT has 4 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+18
+19         data base;
+20         infile datalines dsd;
+21         length clinic $5;
+22         input study_id clinic $ base_age;
+23         datalines;
+41         ;
+42         run;
+NOTE: DATA WORK.BASE
+
+NOTE: Processing inline DATALINES (17 lines)
+
+NOTE: The data set WORK.BASE has 17 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+43
+44         data sd1;
+45         infile datalines dsd truncover;
+46         length ScreeningID $10 sf_a2 $20 sf_a3 $5 sf_a4 $20 sf_c3_4 $10 sf_c5_2 $10 sf_c6_2 $10 sf_e14 $5;
+47         input record_id ScreeningID $ sf_a1 sf_a2 $ sf_a3 $ sf_a4 $ sf_a5_1 sf_a6 sf_b1 sf_c2 sf_c3 sf_c3_4 $ sf_c4 sf_c4a sf_c5 sf_c5_2 $ sf_c6 sf_c6_2 $ sf_c7 sf_c8 sf_c9 sf_c10 sf_c11 sf_d12 sf_e13 sf_e14 $ screeningtdatacollectionform_com;
+48         datalines;
+61         ;
+62         run;
+NOTE: DATA WORK.SD1
+
+NOTE: Processing inline DATALINES (12 lines)
+
+NOTE: The data set WORK.SD1 has 12 observations and 27 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+63
+64         data sd2;
+65         infile datalines dsd truncover;
+66         length ScreeningID $10 sq_interviewer $20 sq_clinic $5 sq_enterer $20;
+67         input Study_ID ScreeningID $ sq_date sq_interviewer $ sq_clinic $ sq_enterer $ sq_language sq_b1 sq_c2 sq_c3 sq_c4 sq_c4a sq_c5 sq_c6 sq_c7 sq_c8 sq_c9 sq_c10 sq_c11 sq_C12 screening_questionnaire_complete;
+68         datalines;
+75         ;
+76         run;
+NOTE: DATA WORK.SD2
+
+NOTE: Processing inline DATALINES (6 lines)
+
+NOTE: The data set WORK.SD2 has 6 observations and 21 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+77
+78         libname epi './';
+NOTE: Library EPI assigned path=./.
+79
+80         /************************** Data Cleaning **************************/
+81
+82         *CLEANING INTERVIWER DATA";
+83
+84         *New numeric variable for interviwer's gender;
+85         data int_2 ;
+86         set int;
+87         if Gender = "Male" then sf_interviewer_gender = 1;
+88         else if Gender = "Female" then sf_interviewer_gender = 2;
+89
+90         *New numeric variable for interviewer's race;
+91         if race = "African" then sf_interviewer_race=2;
+92         else if race = "White" then sf_interviewer_race = 3;
+93
+94         *Renaming interviwer age varaible to keep it consistent with other variables from interviwer DATA;
+95         rename Age = sf_interviewer_age; *interviewer;
+96
+97         *Merging variable: renaming INTERVIWER NAME to match with SD1,SD2,Baseline interviewer name variable;
+98         rename Interviewer = sf_a2;
+99
+100        *Dropping old gender and race variable to avoid duplicates;
+101        drop Gender race;
+102        RUN;
+NOTE: DATA WORK.INT_2
+
+
+NOTE: There were 4 observations read from the data set WORK.INT.
+NOTE: The data set WORK.INT_2 has 4 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+103
+104        *CLEANING "BASELINE DATA";
+105        data base_2 ;
+106        set base;
+107        if study_id=4019 then delete;
+108        *Renaming study ID to create matching merging variable of SD1, SD2 and Baseline;
+109        rename study_id = ID;
+110        RUN;
+NOTE: DATA WORK.BASE_2
+
+
+NOTE: There were 17 observations read from the data set WORK.BASE.
+NOTE: The data set WORK.BASE_2 has 15 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+111
+112
+113        *CLEANING "SCREENING_DATA_1";
+114
+115        data sd1_2 ;
+116        set sd1;
+117        *RENAMING sf_e13 (study id) to create matching merging variable;
+118        rename sf_e13 = ID;
+119
+120        RUN;
+NOTE: DATA WORK.SD1_2
+
+
+NOTE: There were 12 observations read from the data set WORK.SD1.
+NOTE: The data set WORK.SD1_2 has 12 observations and 27 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+121
+122        *CLEANING "SCREENING_DATA_2";
+123
+124        *Renaming variables of screening data 2 to match that of screening data 1;
+125        data sd2_2;
+126        set sd2;
+127        rename Study_ID = ID; *RENAMING TO CREATE MERGING VARIABLE;
+128        rename sq_date = sf_a1; *date;
+129        rename sq_interviewer = sf_a2; *interviewer;
+130        rename sq_clinic = sf_a3; *clinic;
+131        rename sq_enterer = sf_a4; *enterer;
+132        rename sq_language = sf_a6; *language;
+133        rename sq_b1 = sf_b1; *willing to be screened;
+134        rename sq_c2 = sf_c2;*sex;
+135        rename sq_c3 = sf_c3;*race;
+136        rename sq_c4 = sf_c4;*Age;
+137        rename sq_c4a = sf_c4a;*over 18?;
+138        rename sq_c5 = sf_c5;*job;
+139        rename sq_c6 = sf_c6;*country;
+140        rename sq_c7 = sf_c7;*English or kswahili;
+141        rename sq_c8 = sf_c8;*tested for HIV?;
+142        rename sq_c9 = sf_c9;*Pos or neg HIV?;
+143        rename sq_c10 = sf_c10;*Mpesa?;
+144        rename sq_c11 = sf_c11;*Sign name?;
+145        rename sq_C12 = sf_d12;*HIV Pos or neg HIV?;
+146        rename screening_questionnaire_complete = screeningtdatacollectionform_com;
+147
+148
+149        *************************MERGING!"*******************;
+150
+151        *Vertical Merge : Screening Data 1 and 2 ;
+152        *setting sd2_2 before sd1_1 to preserve the longer charecter length ($1500) for sf_a2 and sf_a4;
+153
+154        data SD12;
+NOTE: DATA WORK.SD2_2
+
+
+NOTE: There were 6 observations read from the data set WORK.SD2.
+NOTE: The data set WORK.SD2_2 has 6 observations and 21 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+155        	set sd2_2 sd1_2  ;
+156
+157        *Horizontal Merge by ID: Baseline data to Screening data1_2 (SD12);
+158        proc sort data=SD12;
+NOTE: DATA WORK.SD12
+
+
+NOTE: There were 6 observations read from the data set WORK.SD2_2.
+NOTE: There were 12 observations read from the data set WORK.SD1_2.
+NOTE: The data set WORK.SD12 has 18 observations and 27 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+159        by ID;
+160        proc sort data=base_2;
+NOTE: PROC SORT data=WORK.SD12
+
+NOTE: There were 18 observations read from the data set WORK.SD12.
+NOTE: The data set WORK.SD12 has 18 observations and 27 variables.
+NOTE: PROC SORT statement used.
+161        by ID;
+162        DATA SD12B;
+NOTE: PROC SORT data=WORK.BASE_2
+
+NOTE: There were 15 observations read from the data set WORK.BASE_2.
+NOTE: The data set WORK.BASE_2 has 15 observations and 3 variables.
+NOTE: PROC SORT statement used.
+163          MERGE SD12 base_2;
+164          BY ID;
+165        RUN;
+NOTE: DATA WORK.SD12B
+
+
+NOTE: There were 18 observations read from the data set WORK.SD12.
+NOTE: There were 15 observations read from the data set WORK.BASE_2.
+NOTE: The data set WORK.SD12B has 21 observations and 29 variables.
+NOTE: DATA elapsed:
+  wall  0.02 seconds
+  cpu   0.02 seconds
+166
+167        *Merging Interviewer data to previoussly merged baseline data and screening data(SD12B);
+168        *Horizontal merge by interviwer name (sf_a2);
+169
+170        proc sort data=int_2;
+171        by sf_a2;
+172        proc sort data=SD12B;
+NOTE: PROC SORT data=WORK.INT_2
+
+NOTE: There were 4 observations read from the data set WORK.INT_2.
+NOTE: The data set WORK.INT_2 has 4 observations and 4 variables.
+NOTE: PROC SORT statement used.
+173        by sf_a2;
+174        DATA SD12BI;
+NOTE: PROC SORT data=WORK.SD12B
+
+NOTE: There were 21 observations read from the data set WORK.SD12B.
+NOTE: The data set WORK.SD12B has 21 observations and 29 variables.
+NOTE: PROC SORT statement used.
+175           MERGE SD12B int_2;
+176          BY sf_a2;
+177        RUN;
+NOTE: DATA WORK.SD12BI
+
+
+NOTE: There were 21 observations read from the data set WORK.SD12B.
+NOTE: There were 4 observations read from the data set WORK.INT_2.
+NOTE: The data set WORK.SD12BI has 21 observations and 32 variables.
+NOTE: DATA elapsed:
+  wall  0.01 seconds
+  cpu   0.01 seconds
+178
+179
+180
+181        *************************FORMATING AND LABELING***********************;
+182        proc format ;
+183        	value yn
+184        	1="1=Yes"
+185        	0="0=No";
+186
+187        	value ynnmore
+188        	1="1=Yes"
+189        	0="0=No"
+190        	-7="-7=Skipped"
+191        	-8="-8=Refused to Answer"
+192        	-9="-9=Does not Know";
+193
+194
+195        	value gen
+196        	1 = "1=Male"
+197        	2 = "2=Female";
+198
+199        	value intrace
+200        	2 = "2=African"
+201            3 = "3=White" ;
+202
+203        	value lang
+204        	1= "1=English mostly"
+205        	2= "2=Kiswahili mostly"
+206        	3= "3=Both equally";
+207
+208        	value race
+209        	1="1=African"
+210        	2="2=Indian"
+211        	3="3=White/European"
+212        	4="4=Other,SPECIFY"
+213        	-7="-7=Skipped";
+214
+215        	value job
+216        	1="1=Truck Driver"
+217        	2="2=Other Profession"
+218        	3="3=Unemployed"
+219        	-7="-7=Skipped"
+220        	-8="-8=Refused to Answer"
+221        	-9="-9=Does not Know";
+222
+223        	value country
+224        	1="1=Kenya"
+225        	2="2=Other, SPECIFY"
+226        	-7="-7=Skipped"
+227        	-8="-8=Refused to Answer"
+228        	-9="-9=Does not Know"
+229        	;
+230
+231        	value results
+232        	1="1=HIV Positive"
+233        	2="2=HIV Negative"
+234        	-7="-7=Skipped";
+235
+236
+237
+238
+239        *applying formats and add labels to the dataset*;
+240
+241        data SD12BI_2;
+NOTE: PROC FORMAT library=WORK
+
+NOTE: FORMAT yn defined (2 ranges).
+NOTE: FORMAT ynnmore defined (5 ranges).
+NOTE: FORMAT gen defined (2 ranges).
+NOTE: FORMAT intrace defined (2 ranges).
+NOTE: FORMAT lang defined (3 ranges).
+NOTE: FORMAT race defined (5 ranges).
+NOTE: FORMAT job defined (6 ranges).
+NOTE: FORMAT country defined (5 ranges).
+NOTE: FORMAT results defined (3 ranges).
+242        	set SD12BI ;
+243        	format sf_interviewer_gender gen.
+244        	sf_interviewer_race intrace.
+245        	sf_a6 lang.
+246        	sf_b1 yn.
+247        	sf_c2 gen.
+248        	sf_c3 race.
+249        	sf_c4a yn.
+250        	sf_c5 job.
+251        	sf_c6 country.
+252        	sf_c7 ynnmore.
+253        	sf_c8 ynnmore.
+254        	sf_c9 results.
+255        	sf_c10 ynnmore.
+256        	sf_c11 ynnmore.
+257        	sf_d12 ynnmore.;
+258
+259
+260        label ID = "Participant ID or Baseline ID"
+261        	ScreeningID = "Screening form ID"
+262        	sf_a1 = "Screening form Interview Date"
+263        	sf_a2 = "Interviewer"
+264        	sf_a3 = "Clinic"
+265        	sf_a4 = "Data enterer"
+266        	sf_a5_1 = "Study Baseline ID (repeat)"
+267        	sf_a6 = "Language of interview"
+268        	sf_b1 = "Willing to be screened?"
+269        	sf_c2 = "Sex of participant"
+270        	sf_c3 = "Race(observed)"
+271        	sf_c3_4 = "Race IF OTHER SPECIFY"
+272        	sf_c4 = "Age at last birthday"
+273        	sf_c4a = "Age 18+?"
+274        	sf_c5 = "Job"
+275        	sf_c5_2 = "Job If OTHER SPECIFY"
+276        	sf_c6 = "Country of Residence"
+277        	sf_c6_2 = "Country of residence If OTHER SPECIFY"
+278        	sf_c7 = "Comfortable with English or Kiswahili?"
+279        	sf_c8 = "Ever tested for HIV?"
+280        	sf_c9 = "Past HIV Test Result (if tested)"
+281        	sf_c10 = "Pay through M-pesa?"
+282        	sf_c11 = "Able to sign name?"
+283        	sf_d12 = "Interested in participating?"
+284        	sf_e14 = "Initials"
+285        	sf_interviewer_age = "Age of Screening Data Interviewer"
+286        	sf_interviewer_gender = "Gender of Screening Data Interviewer"
+287        	sf_interviewer_race = "Race of Screening Data Interviewer";
+288
+289        *Leaving in empty variables:sf_c5_2,sf_c6_2,sf_c3_4,sf_a5_1 incase any
+290        other data needs to be merged later and data on those variables are present;
+291
+292        *filling missing empty spaces with .;
+293        if screeningID = " " then screeningID=.;
+294        run;
+NOTE: DATA WORK.SD12BI_2
+
+
+NOTE: There were 21 observations read from the data set WORK.SD12BI.
+NOTE: The data set WORK.SD12BI_2 has 21 observations and 32 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+295
+296
+297        *Exporting data to permanent file;
+298
+299        data epi.Assignment_1b_BA_dataset ;
+300        	set SD12BI_2;
+301        RUN;
+NOTE: DATA EPI.ASSIGNMENT_1B_BA_DATASET
+
+
+NOTE: There were 21 observations read from the data set WORK.SD12BI_2.
+NOTE: The data set EPI.ASSIGNMENT_1B_BA_DATASET has 21 observations and 32 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+302
+303        *Exporting to excel file;
+304
+305        PROC EXPORT Data=SD12BI_2
+306        	Outfile="./SD12BI_2.xls"
+307        	dbms = xls replace;
+308        	sheet="assignment 1b";
+309        run;
+NOTE: PROC EXPORT data=WORK.SD12BI_2 outfile=./SD12BI_2.xls
+
+NOTE: Exported 21 rows to ./SD12BI_2.xls.
+310
+311        *checking each merged data in each step;
+312        proc contents data=sd2_2;
+313        proc contents data=sd1_2;
+NOTE: PROC CONTENTS data=WORK.SD2_2
+
+314        proc contents data=SD12;
+NOTE: PROC CONTENTS data=WORK.SD1_2
+
+315        proc contents data=SD12B;
+NOTE: PROC CONTENTS data=WORK.SD12
+
+316        proc contents data=SD12BI;
+NOTE: PROC CONTENTS data=WORK.SD12B
+
+317        proc contents data=SD12BI_2;
+NOTE: PROC CONTENTS data=WORK.SD12BI
+
+318        RUN;
+NOTE: PROC CONTENTS data=WORK.SD12BI_2
+
+319
+320        /*----------------------SYNTAX for 1c STARTS HERE-------------------------*/
+321        /************************** DATA EXAMINIATION **************************/
+322        /*Running frequency tables for each variable  */
+323
+324        proc freq data =SD12BI_2;
+325        	table screeningID--sf_interviewer_race/missing;
+326        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+327
+328
+329        *ISSUES IDENTIFIED *
+330
+331        Issue 1: Based on the frequency table we notice that that 4019 occurs twice in the merged dataset.
+332        When tracing back, we notice that screening data 2(SD2) has two 4019s
+333        however thier interview dates, screening ID differ, so do thier ages.
+334        This indicates they maybe differnt participants.
+335        However, there is only one baseline row for 4019 whose clinic and laguage matches both the 4019 rows in SD2
+336        The age doesn't match any of the copies however same is true for rest of the data.
+337        THUS, there is no way to discern which individual in the corrosponding basline data belongs to;
+338        *SOLUTION:
+339        I went back and removed 4019 from the baseline data. That way erroneous merging will be avoided.
+340        I changed one of the 4019 to 4018 in final data to give each particiapnt unique IDs.
+341
+342        *Issue 2: Screening ID S110 is repeated twice for unique individuals.
+343        SOLUTION: As screening ID doesn't play a big role in identification,I will just remove screening ID S110 and replace with missing;
+344
+345
+346        *Issue 3: We see a common occurence of 7 individuals missing data. (Baseline ID 1301,1302,4005,4137,4162,4192,4197).
+347        Upon inspection we see that these individuals have all thier screening data missing.
+348        We identified 7 whose ALL screening data were missing including sf_d12.
+349        We will remove these individuals after testing elgigibity criteria for the rest.;
+350
+351        *Issue 4: Baseline clinic and Screening clinic does not match for Baseline ID: 1209.
+352        However, as I don't know the correct clinic, I will leave as is.
+353
+354        *Issue 5: None of the ages in sceeening data match the ages in baseline data.
+355        I am not sure how to resolve this issue.
+356
+357
+358
+359        -------*Checking eleigibity using crosstabs--------------
+360
+361        SF_D12 is a important identifier of eligibility.
+362        Sf_D12 is only asked if a participant is deemed eligible correctly by interviewer.
+363        If this question is correctly skipped, then the participant did not meet eligibity requirements.
+364
+365        HERE I WILL CHECK IF SF_D12 missing values are CORRECTLY SKIPPED(missing)
+366        showing participant didn't meet eligibilty requirements
+367        We will also identify any logical errors in AGE variables and HIV variables:
+368
+369        sf_b1 - Willing to be screened? sf_d12 skipped(missing) correctly if corrosponding sf_b1 is No or missing;
+370        proc freq data = SD12BI_2 ;
+371        	table sf_c2*sf_d12/missing ;
+372        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+373        *crosstab shows 7 missing and rest yes in sf_b1.
+374        7 missing also have sd_d12 missing.
+375        So sf_d12 is CORRECTLY SKIPPED.
+376
+377
+378        *sf_c2 - Sex of paticipants ? sf_d12 skipped (missing) correctly if corrosponding sf_c2 is Female or missing;
+379        proc freq data = SD12BI_2 ;
+380        	table sf_c2*sf_d12/missing ;
+381        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+382        *crosstab shows the 7 missing also have sd_d12 is missing.
+383        So sf_d12 is CORRECTLY SKIPPED.
+384
+385
+386        /*****LOGIC TEST FOR AGE : *sf_C4 and sf_c4a**/;
+387        *Checking first if sf_C4a logic is correct. IS sf_c4 is 18+ then sf_c4a is yes and no is <18;
+388
+389        proc freq data = SD12BI_2 ;
+390        	table sf_c4a*sf_c4/missing ;
+391        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+392        *data is correct as the only one particiapnt is less than 15 yrs in sf_c4 and is marked as No in sf_C4a;
+393
+394        *sf_c4a - Age 18+ ? sf_d12 skipped correctly if corrsponding sf_c4a is No or missing;
+395        proc freq data = SD12BI_2 ;
+396        	table sf_c4a*sf_d12/missing ;
+397        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+398        *crosstab shows 7 who had missing Age 18+ and 1 who was <18 have sd_12 missing.
+399        So sf_d12 is CORRECTLY SKIPPED.
+400
+401
+402        *sf_c5 - truck Driver=1? sf_d12 skipped correctly if corrsponding sf_c5 is other or missing;;
+403        proc freq data = SD12BI_2 ;
+404        	table sf_c5*sf_d12/missing ;
+405        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+406        *crosstab shows ones who had missing profession or not a truck driver also have sf_D12 is missing.
+407        So sf_d12 is CORRECTLY SKIPPED;
+408
+409        *sf_c6 - From Kenya (1)? if sf_c6 is Not Keneya or missing sf_d12 should be missing;
+410        proc freq data = SD12BI_2 ;
+411        	table sf_c6*sf_d12/missing ;
+412        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+413        *crosstab shows ones who had missing country or were not from kenya also has sf_d12 is missing
+414        So sf_d12 is correctly skipped;
+415
+416
+417        *sf_c7 language comfort? if sf_C7 is No or missing, sf_d12 skipped correctly;
+418        proc freq data = SD12BI_2 ;
+419        	table sf_c7*sf_d12/missing ;
+420        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+421        *7 didnt answer and nine said no. All corrospdonging sf_d12 are missing.
+422        So sf_d12 are skipped correctly
+423
+424
+425        *sf_c10 Mpesa? if No or missing, corrosponding sf_d12 should be missing;
+426        proc freq data = SD12BI_2 ;
+427        	table sf_c10*sf_d12/missing ;
+428        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+429        *from Crosstab: 7 did not answer and all said yes.
+430        The 7 who didnt answer aslo has missing sf_d12.
+431        So sf_d12 is CORRECTLY SKIPPED;
+432
+433
+434        *sf_c11 sign name? if sf_C11 No or missing, corrosponding sf_d12 should be missing;
+435        proc freq data = SD12BI_2 ;
+436        	table sf_c11*sf_d12/missing ;
+437        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+438        *from Crosstab:
+439        7 did not answer Question c11 and and all said yes.
+440        The 7 who didnt answer also has sf_d12 missing.
+441        So sf_d12 is CORRECTLY SKIPPED;
+442
+443
+444
+445        /*****LOGIC TEST for HIV variables:*******/;
+446        proc freq data = SD12BI_2 ;
+447        	table sf_c8*sf_c9/missing ;
+448        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+449        *3 that were not tested, all 3 skipped sf_C9 correctly and will be marked as skipped in sf_C9.
+450        *4 tested positive and 14 tested negative.
+451
+452        *sf_c9 HIV Positive or Neg? if posotive or missing ,sf_d12 skipped correctly;
+453        proc freq data = SD12BI_2 ;
+454        	table sf_c9*sf_d12/missing ;
+455        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+456        *10 participants' responses were missing from sf_c9 however two of these peoaple had said yes to screening.
+457        These two had said No to testing in sf_c8, making them eligible and thus sf_D12 is corectly marked YES.
+458        We will mark sf_C9 as skipped for those who werent tested for HIV.
+459        Of the 4 who were HIV positve, the screening question was corrctly skipped/missing;
+460
+461
+462        */--------**************CORRECTIONs**************-----/;
+463
+464        *After checking each variable involved in eligibity criteria we are
+465        marking sf_d12 as SKIPPED(-7) for those who did not meet eligibilty criteria.;
+466
+467        data SD12BI_3;
+468        set SD12BI_2 ;
+469        if sf_c6=2 then sf_d12=-7;
+470        if sf_c4a=0 then sf_d12=-7;
+471        if sf_c5=2 then sf_d12 =-7;
+472        if sf_c6=2 then sf_d12 =-7;
+473        if sf_c7=0 then sf_d12 =-7;
+474        if sf_c10=0 then sf_d12 =-7;
+475        if sf_c11=0 then sf_d12 =-7;
+476        *HIV varaibles;
+477        if sf_c9=1 then sf_d12 =-7; *Adding SKIPPED(-7) to sf_d12 to those who were HIV positive;
+478        if sf_c8=0 then sf_c9 =-7; *also, adding SKIPPED(-7) to sf_C9(HIV+/-)for those who were not tested;
+479
+480        /*REVISITING OTHER ISSUES IDENTIFED FROM FREQUENCY TABLES*/
+481
+482        *Issue 3;
+483        *while the above eligibity logic explains and corrobortes why sf_d12 was skipped for certain individuals,
+484        it doesn't do so for the 7 individuals who had no screening data atall (Baseline ID 1301,1302,4005,4137,4162,4192,4197).
+485        Thus we are removing these individuals from our dataset;
+486        if sf_d12=. then DELETE;
+487
+488        *ISSUE 2: REMOVING PROBLEMATIC DUPLICATE S110 SCREENING ID;
+489        IF SCREENINGID = "S110" THEN SCREENINGID = .;
+490
+491        *ISSUE 1: CHANGING one of 4019 to a differnt ID;
+492        if sf_C4=42 and ID = 4019 then ID=4018;
+493
+494
+495        *DROPPING UNUSED/unneccsery COLUMNS ASSUMING THIS IS A CLOSED DATA SET AND NO NEW ENTRIES WILL BE MADE;
+496        drop SF_C3_4 SF_C5_2 SF_C6_2 RECORD_ID;
+497        RUN;
+NOTE: DATA WORK.SD12BI_3
+
+
+NOTE: There were 21 observations read from the data set WORK.SD12BI_2.
+NOTE: The data set WORK.SD12BI_3 has 18 observations and 28 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+498
+499        *Note: I kept variable "completed screening form" as is as these are automatically assigned by redcap
+500
+501        *reformating sf_d12 to indicate non eligibility for ease of use *;
+502
+503        proc format ;
+504        value elig
+505        	1="1=Yes/Will participate"
+506        	0="0=No/Refused to participate"
+507        	-7="-7= Skipped/Not eligible" ;
+508
+509        data SD12BI_3;
+NOTE: PROC FORMAT library=WORK
+
+NOTE: FORMAT elig defined (3 ranges).
+510        	set SD12BI_3 ;
+511        	format sf_d12 elig.;
+512
+513        *Exporting assignmet 1c;
+514        data epi.Assignment_1c_BA_dataset ;
+NOTE: DATA WORK.SD12BI_3
+
+
+NOTE: There were 18 observations read from the data set WORK.SD12BI_3.
+NOTE: The data set WORK.SD12BI_3 has 18 observations and 28 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+515        	set SD12BI_3;
+516        RUN;
+NOTE: DATA EPI.ASSIGNMENT_1C_BA_DATASET
+
+
+NOTE: There were 18 observations read from the data set WORK.SD12BI_3.
+NOTE: The data set EPI.ASSIGNMENT_1C_BA_DATASET has 18 observations and 28 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+517
+518        *Exporting assignmet 1c;
+519        PROC EXPORT Data=SD12BI_3
+520        	Outfile="./SD12BI_3.xls"
+521        	dbms = xls replace;
+522        	sheet="assignment 1c";
+523        run;
+NOTE: PROC EXPORT data=WORK.SD12BI_3 outfile=./SD12BI_3.xls
+
+NOTE: Exported 18 rows to ./SD12BI_3.xls.
+524
+525
+526
+527
+528
+529
+530
+531
+532
+533
+534
+535
+536
+537
+538
+539
